@@ -1,10 +1,10 @@
-References
+#References
 
-Dataset
+##Dataset
 
 [1] B. Kemp, Sleep-EDF Database Expanded, version 1.0.0. PhysioNet, 2013. [Online]. Available: https://doi.org/10.13026/C2X676.
 
-Scientific publications associated with the dataset
+##Scientific publications associated with the dataset
 
 [2] B. Kemp, A. H. Zwinderman, B. Tuk, H. A. C. Kamphuisen, and J. J. L. Oberyé, "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG," IEEE Transactions on Biomedical Engineering, vol. 47, no. 9, pp. 1185–1194, 2000. doi: https://doi.org/10.1109/10.867928.
 
