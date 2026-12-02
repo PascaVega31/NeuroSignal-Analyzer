@@ -45,29 +45,6 @@ Descargue de PhysioNet (<https://physionet.org/content/sleep-edfx/>) los pares `
 > Sin datos reales, **Registros → Generar** crea registros sintéticos (hipnograma de Markov + ritmos por etapa + artefactos
 > inyectados) que se escriben/leen con el mismo formato EDF. Sirven para verificar el sistema; **no representan fisiología real**.
 
-## Qué se verificó (y qué no)
-
-* **Verificado aquí:** compilación; 71 pruebas matemáticas (todas pasan); lectura/escritura EDF/EDF+ en ida y vuelta; pipeline completo con
-  un registro de 8 h (960 épocas × 2 canales) en 5.6 s con 193 MB de heap; interfaz Swing real bajo un servidor X virtual; PDF y CSV generados y revisados visualmente.
-* **No verificado:** ejecución sobre **archivos reales de Sleep-EDF** (no hay acceso a PhysioNet desde el entorno de desarrollo). El lector sigue la
-  especificación EDF/EDF+ y el formato conocido de Sleep-EDF (PSG EDF + hipnograma EDF+ con TAL `Sleep stage W/1/2/3/4/R/?`), pero conviene probarlo con un par real
-  y reportar cualquier incidencia. Tampoco se pudo ejecutar `mvn` (sin acceso a Maven Central): la vía verificada es `build.sh`.
-* Las métricas de clasificación del repositorio provienen de datos **sintéticos**; no son resultados fisiológicos.
-
-## Decisiones de diseño que difieren del planteamiento original
-
-| Planteamiento | Implementación | Motivo |
-|---|---|---|
-| EJML (SVD) | SVD propia por Jacobi cíclico (`numerical.ssa`) | El enunciado exige controlar la SVD y la reconstrucción; además el entorno no podía descargar dependencias. |
-| JFreeChart | Visores Swing propios (`visualization`), renderizables fuera de pantalla | Misma razón; permite incrustar las mismas gráficas en el PDF. |
-| Apache PDFBox | `PDFDocumentBuilder` propio (PDF 1.4, JPEG, tablas, «Página X / Y») | Misma razón. |
-| Commons Math | No se usa (FFT, estadísticos y álgebra propios) | Núcleo numérico propio y documentable. |
-| JUnit 5 | Mini-framework de pruebas (`testing.T`, `AllTests`) | Sin acceso a Maven Central; las pruebas son métodos `static` fácilmente migrables a JUnit. |
-| JMH | `AlgorithmBenchmark`: calentamiento descartado + repeticiones + mediana/media/desv./P95 | JMH no estaba disponible; el harness sigue sus mismas prácticas. |
-
-Se pueden reintroducir esas librerías **como referencia de validación** sin tocar el resto: todo el núcleo depende de las interfaces
-`NumericalMethod` y `NumericalIntegrator`.
-
 ## Estructura
 
 ```
