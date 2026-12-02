@@ -1,0 +1,22 @@
+# --- Compilación y empaquetado ---
+build/
+dist/
+target/
+APP/
+*.class
+
+# --- Datos EEG (se descargan de PhysioNet, no se versionan) ---
+data/
+*.edf
+
+# --- Salidas generadas (PDF, CSV, informes) ---
+results/reports/*.pdf
+results/**/*.pdf
+results/**/*.csv
+
+# --- Sistema / IDE ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

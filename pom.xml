@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NeuroSignal Analyzer - proyecto Maven SIN dependencias externas.
+  El proyecto implementa por su cuenta FFT, SVD (Jacobi), DPSS, splines, Simpson, HMM/Viterbi, gráficas Swing y escritor PDF.
+  La compilación verificada es ./build.sh (javac). Este pom equivale a ella; las pruebas propias se ejecutan con exec:java.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.neurosignal</groupId>
+  <artifactId>neurosignal-analyzer</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>NeuroSignal Analyzer</name>
+  <description>EEG Numerical Processing and Analysis Platform</description>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <sourceDirectory>src</sourceDirectory>
+    <testSourceDirectory>test</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration><skip>true</skip></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>validacion-matematica</id>
+            <phase>test</phase>
+            <goals><goal>java</goal></goals>
+            <configuration>
+              <mainClass>neurosignal.testing.AllTests</mainClass>
+              <classpathScope>test</classpathScope>
+              <systemProperties><systemProperty><key>java.awt.headless</key><value>true</value></systemProperty></systemProperties>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive><manifest><mainClass>neurosignal.Main</mainClass></manifest></archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
