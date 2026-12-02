@@ -5,6 +5,15 @@ target/
 APP/
 *.class
 
+# --- Paquetes Java ---
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
 # --- Datos EEG (se descargan de PhysioNet, no se versionan) ---
 data/
 *.edf
@@ -13,6 +22,15 @@ data/
 results/reports/*.pdf
 results/**/*.pdf
 results/**/*.csv
+
+# --- Logs y archivos temporales ---
+*.log
+*.ctxt
+.mtj.tmp/
+
+# --- Crash logs de la JVM ---
+hs_err_pid*
+replay_pid*
 
 # --- Sistema / IDE ---
 .DS_Store

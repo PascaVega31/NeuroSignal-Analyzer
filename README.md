@@ -28,6 +28,15 @@ java -jar dist/NeuroSignalAnalyzer.jar --cli --edf "SC4001E0-PSG.edf|SC4001EC-Hy
 En Windows: `build.bat` (o `build.bat test` para incluir pruebas).
 Opciones CLI: `--out carpeta_pdf`, `--csv carpeta_csv`, `--config archivo.properties`, `--seed N`.
 
+### Instalador de Windows (.exe)
+
+Para generar un instalador `.exe` autocontenido (incluye su propio runtime de Java; el usuario no necesita instalar Java):
+
+```bat
+package.bat
+```
+Requiere JDK 21+ y WiX Toolset v3.x. El instalador se genera en `dist/installer/`.
+
 ### Datos reales (Sleep-EDF Expanded)
 Descargue de PhysioNet (<https://physionet.org/content/sleep-edfx/>) los pares `…-PSG.edf` + `…-Hypnogram.edf` y colóquelos en
 `data/raw/sleep-edf/`. En la interfaz: **Registros → Abrir EDF…** (primero el PSG, luego el hipnograma). Se leen los canales
@@ -79,6 +88,24 @@ Ver `docs/architecture/ARCHITECTURE.md`.
 3. Las señales originales nunca se sobrescriben (hay prueba).
 4. Las comparaciones usan los mismos datos y parámetros controlados; los benchmarks descartan el calentamiento de la JVM.
 5. Resultado matemático ≠ interpretación fisiológica; la clasificación no es un diagnóstico clínico (el informe lo declara).
+
+## Fuente de datos y agradecimientos
+
+Este proyecto usa la **Sleep-EDF Database Expanded (versión 1.0.0)**, disponible públicamente a través de PhysioNet.
+
+La base de datos contiene 197 registros polisomnográficos de noche completa, incluyendo electroencefalografía (EEG),
+electrooculografía (EOG), electromiografía de mentón (EMG) y las anotaciones de etapas de sueño puntuadas manualmente.
+
+Las anotaciones siguen el estándar de puntuación de sueño de Rechtschaffen y Kales (R&K). Se usan como etiquetas de
+referencia para la evaluación experimental de los métodos de procesamiento de señales y clasificación de etapas de sueño
+implementados en este proyecto.
+
+**DOI del dataset:** https://doi.org/10.13026/C2X676
+
+La publicación original del dataset y la referencia de la plataforma PhysioNet están listadas en [References.md](docs/References.md).
+
+El dataset se distribuye bajo la Open Data Commons Attribution License (ODbL) v1.0. Antes de redistribuir o reutilizar los
+datos, consulte la licencia original y los requisitos de citación.
 
 ## Licencia
 MIT.
